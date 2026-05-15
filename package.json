@@ -1,0 +1,14 @@
+{
+  "name": "simple-database-rust",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup": "npm --prefix apps/simple_database_demo install",
+    "start": "npm --prefix apps/simple_database_demo start",
+    "dev": "npm --prefix apps/simple_database_demo run dev",
+    "build": "npm --prefix apps/simple_database_demo run app:build",
+    "frontend:build": "npm --prefix apps/simple_database_demo run build",
+    "check": "cargo check --workspace",
+    "test": "cargo test --workspace"
+  }
+}

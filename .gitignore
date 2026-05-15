@@ -1,0 +1,20 @@
+/target/
+**/target/
+
+# Tauri/frontend
+node_modules/
+dist/
+.vite/
+apps/simple_database_demo/src-tauri/gen/
+
+# Local app data
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# macOS/editor
+.DS_Store
+.idea/
+.vscode/

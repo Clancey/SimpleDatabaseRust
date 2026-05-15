@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimpleDatabase Rust Demo</title>
+  </head>
+  <body>
+    <main id="app">
+      <section class="toolbar">
+        <div>
+          <h1>SimpleDatabase Rust</h1>
+          <p id="dataset-detail">Grouped and sorted data streamed from SQLite.</p>
+        </div>
+        <div id="dataset-tabs" class="tabs"></div>
+      </section>
+
+      <section class="controls">
+        <button id="add-row" type="button">Add animated row</button>
+        <button id="reseed" type="button">Reseed dataset</button>
+        <input id="search-box" class="search" type="search" placeholder="Search local SQLite data..." />
+        <label>Rows <input id="row-limit" type="number" min="0" step="100" /></label>
+        <label>Objects <input id="object-limit" type="number" min="0" step="100" /></label>
+        <label>Groups <input id="group-limit" type="number" min="0" step="10" /></label>
+        <button id="apply-cache" type="button">Apply cache limit</button>
+        <span id="cache-stats"></span>
+      </section>
+
+      <section class="repo-panel">
+        <div>
+          <h2>GitHub repository sample</h2>
+          <p>Sync a repository into its own local SQLite database, then browse GitHub-style Issues, PRs, and Discussions offline.</p>
+        </div>
+        <input id="github-repo" type="text" placeholder="owner/repo or https://github.com/owner/repo" />
+        <input id="github-token" type="password" placeholder="GitHub token for Discussions (optional)" />
+        <button id="sync-github" type="button">Sync GitHub repo</button>
+        <span id="github-status"></span>
+        <div id="github-screens" class="github-screens"></div>
+      </section>
+
+      <section class="debug-panel" aria-label="Runtime debug metrics">
+        <div class="debug-heading">
+          <h2>Runtime debug</h2>
+          <span id="debug-status">warming up</span>
+        </div>
+        <div id="debug-metrics" class="debug-metrics">
+          <span><strong id="debug-fps">--</strong><small>FPS</small></span>
+          <span><strong id="debug-cpu">--</strong><small>CPU</small></span>
+          <span><strong id="debug-memory">--</strong><small>Process RAM</small></span>
+          <span><strong id="debug-js-heap">--</strong><small>JS heap</small></span>
+          <span><strong id="debug-dom-rows">--</strong><small>DOM rows</small></span>
+          <span><strong id="debug-row-cache">--</strong><small>Client cache</small></span>
+        </div>
+      </section>
+
+      <section class="content">
+        <aside>
+          <h2>Quick jump</h2>
+          <div id="quick-jump"></div>
+        </aside>
+        <div id="scroller" class="scroller">
+          <div id="spacer" class="spacer"></div>
+          <div id="items" class="items"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
